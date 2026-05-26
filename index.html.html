@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G.W.G — Électricité · Dépannage · Maintenance</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue: #4a6fa5;
+  --blue-light: #6d8fc0;
+  --blue-pale: #e8eef6;
+  --dark: #1e2433;
+  --dark2: #2d3547;
+  --mid: #6b7385;
+  --muted: #9aa0af;
+  --border: #dde2ea;
+  --bg: #ffffff;
+  --bg2: #f7f9fc;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--dark);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 4rem;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-left { display: flex; align-items: center; gap: 1.5rem; }
+.nav-tagline {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 400;
+  border-left: 1px solid var(--border);
+  padding-left: 1.5rem;
+}
+.nav-links { justify-content: flex-end; }
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--dark);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+}
+.nav-logo span { color: var(--blue); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--mid);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--dark); }
+.nav-cta {
+  background: var(--blue) !important;
+  color: #fff !important;
+  padding: 0.5rem 1.4rem !important;
+  border-radius: 2px !important;
+  font-weight: 400 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--dark2) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 4rem 5rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+.hero-line-deco {
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 38%;
+  background: var(--bg2);
+  border-left: 1px solid var(--border);
+  z-index: 0;
+}
+.hero-content { position: relative; z-index: 1; max-width: 620px; }
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2rem;
+}
+.hero-eyebrow-line { width: 36px; height: 1px; background: var(--blue); }
+.hero-eyebrow-text {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 400;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--dark);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.01em;
+}
+.hero-title em { font-style: italic; color: var(--blue); }
+.hero-sub {
+  font-size: 1rem;
+  color: var(--mid);
+  max-width: 460px;
+  font-weight: 300;
+  line-height: 1.75;
+  margin: 1.5rem 0 2.5rem;
+}
+.hero-tags {
+  display: flex; gap: 0.75rem; flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.hero-tag-pill {
+  border: 1px solid var(--border);
+  color: var(--mid);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 2px;
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  padding: 0.85rem 2.2rem;
+  border-radius: 2px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--dark2); transform: translateY(-1px); }
+.btn-ghost {
+  display: inline-block;
+  color: var(--mid);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+  margin-left: 1.5rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { color: var(--dark); border-color: var(--dark); }
+.hero-badge {
+  position: absolute;
+  right: 4rem; top: 8rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.hero-badge-item { text-align: center; }
+.hero-badge-num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--blue);
+  line-height: 1;
+}
+.hero-badge-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+.hero-badge-sep { width: 1px; height: 40px; background: var(--border); }
+
+/* ── SECTION BASE ── */
+section { padding: 6rem 4rem; }
+.eyebrow { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.25rem; }
+.eyebrow-line { width: 24px; height: 1px; background: var(--blue); }
+.eyebrow-text {
+  font-size: 11px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--blue); font-weight: 400;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400; color: var(--dark);
+  line-height: 1.1; letter-spacing: 0.01em;
+}
+
+/* ── ABOUT ── */
+#about { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.about-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: center;
+}
+.about-text p { color: var(--mid); font-size: 0.97rem; margin-bottom: 1.2rem; font-weight: 300; }
+.about-text strong { color: var(--dark); font-weight: 500; }
+.about-right { display: flex; flex-direction: column; gap: 1rem; }
+.about-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 2px;
+  padding: 1.25rem 1.5rem;
+}
+.about-card-title { font-weight: 500; font-size: 0.95rem; color: var(--dark); margin-bottom: 0.3rem; }
+.about-card-desc { font-size: 0.85rem; color: var(--muted); font-weight: 300; }
+
+/* ── SERVICES ── */
+#services { max-width: 1100px; margin: 0 auto; }
+.services-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 3.5rem; gap: 2rem;
+}
+.services-intro { color: var(--mid); max-width: 340px; font-size: 0.9rem; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.service-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 2rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.service-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--blue);
+  transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+}
+.service-card:hover { border-color: var(--blue-light); }
+.service-card:hover::after { transform: scaleX(1); }
+.service-num {
+  font-family: var(--font-display); font-size: 2.5rem;
+  font-weight: 300; color: var(--blue-pale); line-height: 1; margin-bottom: 1rem;
+}
+.service-name { font-weight: 500; font-size: 1rem; color: var(--dark); margin-bottom: 0.6rem; letter-spacing: 0.02em; }
+.service-desc { font-size: 0.875rem; color: var(--mid); line-height: 1.65; font-weight: 300; }
+
+/* ── PROCESS ── */
+#process { background: var(--dark); border-top: 1px solid var(--dark2); }
+#process .eyebrow-line { background: var(--blue-light); }
+#process .eyebrow-text { color: var(--blue-light); }
+#process .section-title { color: #fff; }
+.process-inner { max-width: 1100px; margin: 0 auto; }
+.process-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2px; margin-top: 3.5rem;
+  background: rgba(255,255,255,0.08);
+}
+.process-step { background: var(--dark); padding: 2rem 1.5rem; transition: background 0.2s; }
+.process-step:hover { background: var(--dark2); }
+.step-num-label {
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--blue-light);
+  margin-bottom: 0.75rem; font-weight: 400;
+}
+.step-title { font-family: var(--font-display); font-size: 1.3rem; color: #fff; font-weight: 400; margin-bottom: 0.75rem; }
+.step-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.65; font-weight: 300; }
+
+/* ── CONTACT ── */
+#contact { max-width: 1100px; margin: 0 auto; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; margin-top: 3rem; align-items: start; }
+.contact-intro { color: var(--mid); font-size: 0.95rem; margin-bottom: 2rem; font-weight: 300; }
+.contact-detail { display: flex; align-items: flex-start; gap: 0.9rem; margin-bottom: 1.25rem; }
+.contact-detail-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); margin-top: 0.55rem; flex-shrink: 0; }
+.contact-detail-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.15rem; font-weight: 400; }
+.contact-detail-val { font-size: 0.9rem; color: var(--dark); font-weight: 300; }
+
+.contact-form { background: var(--bg2); border: 1px solid var(--border); border-radius: 2px; padding: 2.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+  display: block; font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.18em; color: var(--muted); margin-bottom: 0.45rem; font-weight: 400;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 2px; color: var(--dark); font-family: var(--font-body);
+  font-size: 14px; font-weight: 300; padding: 0.7rem 1rem;
+  outline: none; transition: border-color 0.2s; appearance: none;
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); font-size: 13px; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234a6fa5' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center;
+  padding-right: 2.5rem; cursor: pointer;
+}
+.form-group select option { background: #fff; color: var(--dark); }
+.form-submit {
+  width: 100%; background: var(--blue); color: #fff;
+  border: none; border-radius: 2px; padding: 0.9rem 2rem;
+  font-family: var(--font-body); font-size: 12px; font-weight: 400;
+  letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+  transition: background 0.2s, transform 0.15s; margin-top: 0.5rem;
+}
+.form-submit:hover { background: var(--dark2); transform: translateY(-1px); }
+.form-success { display: none; text-align: center; padding: 3rem 2rem; }
+.form-success-icon {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--blue-pale); display: flex; align-items: center;
+  justify-content: center; margin: 0 auto 1rem; color: var(--blue); font-size: 1.3rem;
+}
+.form-success-title { font-family: var(--font-display); font-size: 1.6rem; color: var(--dark); margin-bottom: 0.5rem; }
+.form-success-sub { font-size: 0.875rem; color: var(--muted); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 2rem 4rem; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; background: var(--bg);
+}
+.footer-logo { font-family: var(--font-display); font-size: 1.3rem; color: var(--dark); letter-spacing: 0.12em; font-weight: 500; }
+.footer-logo span { color: var(--blue); }
+.footer-right { text-align: right; }
+.footer-tagline { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.footer-copy { font-size: 11px; color: var(--border); margin-top: 0.25rem; }
+
+/* ANIM */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow { animation: fadeUp 0.5s ease both; }
+.hero-title { animation: fadeUp 0.5s 0.1s ease both; }
+.hero-sub { animation: fadeUp 0.5s 0.2s ease both; }
+.hero-tags { animation: fadeUp 0.5s 0.25s ease both; }
+.hero-actions-row { animation: fadeUp 0.5s 0.3s ease both; }
+.hero-badge { animation: fadeUp 0.5s 0.35s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a class="nav-logo" href="#">G.<span>W</span>.G</a>
+    <div class="nav-tagline">Électricité · Dépannage · Maintenance</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Présentation</a></li>
+    <li><a href="#services">Prestations</a></li>
+    <li><a href="#process">Méthode</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-line-deco"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">L'électricité,<br>faite <em>avec soin</em></h1>
+    <p class="hero-sub">Interventions pour particuliers et professionnels en Saône-et-Loire. Travaux électriques, dépannage rapide et maintenance de vos installations.</p>
+    <div class="hero-tags">
+      <span class="hero-tag-pill">Particuliers</span>
+      <span class="hero-tag-pill">Professionnels</span>
+      <span class="hero-tag-pill">Saône-et-Loire</span>
+    </div>
+    <div class="hero-actions-row">
+      <a href="#contact" class="btn-primary">Demander un devis</a>
+      <a href="#services" class="btn-ghost">Nos prestations</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div class="hero-badge-item">
+      <div class="hero-badge-num">6j/7</div>
+      <div class="hero-badge-label">Intervention<br>disponible</div>
+    </div>
+    <div class="hero-badge-sep"></div>
+    <div class="hero-badge-item">
+      <div class="hero-badge-num">Dim</div>
+      <div class="hero-badge-label">Dépannage urgent<br>uniquement</div>
+    </div>
+    <div class="hero-badge-sep"></div>
+    <div class="hero-badge-item">
+      <div class="hero-badge-num">Devis</div>
+      <div class="hero-badge-label">Gratuit &amp;<br>sans engagement</div>
+    </div>
+    <div class="hero-badge-sep"></div>
+    <div class="hero-badge-item">
+      <div class="hero-badge-num" style="font-size:1.3rem;">NFC<br>15-100</div>
+      <div class="hero-badge-label">Norme en<br>vigueur</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">À propos</div></div>
+      <h2 class="section-title">Une expertise au service de votre installation</h2>
+      <p style="margin-top:1.5rem">GWG est une entreprise spécialisée dans les <strong>travaux électriques, le dépannage et la maintenance</strong> pour particuliers et professionnels.</p>
+      <p>Chaque intervention est réalisée dans le respect des <strong>normes en vigueur</strong>, avec rigueur et transparence — du premier contact jusqu'à la réception du chantier.</p>
+      <p>Basé en Saône-et-Loire, j'interviens sur <strong>l'ensemble du département et ses environs</strong>, avec la réactivité d'un artisan indépendant.</p>
+    </div>
+    <div class="about-right">
+      <div class="about-card">
+        <div class="about-card-title">Conformité &amp; sécurité</div>
+        <div class="about-card-desc">Travaux réalisés selon les normes NF C 15-100 pour garantir la sécurité de vos installations.</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">Artisan de proximité</div>
+        <div class="about-card-desc">Interlocuteur unique du devis à la fin du chantier, sans intermédiaire.</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">Réactivité</div>
+        <div class="about-card-desc">Interventions rapides pour les dépannages urgents, réponse garantie sous 48h.</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">Devis gratuit</div>
+        <div class="about-card-desc">Visite et devis offerts, sans engagement, pour tous vos projets électriques.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="padding: 6rem 4rem;">
+  <div class="services-header">
+    <div>
+      <div class="eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Prestations</div></div>
+      <h2 class="section-title">Ce que nous proposons</h2>
+    </div>
+    <p class="services-intro">Des interventions adaptées à vos besoins, pour les particuliers comme pour les professionnels.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Travaux électriques</div>
+      <p class="service-desc">Installation, rénovation et mise aux normes de vos tableaux électriques, prises, éclairages et circuits.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Dépannage</div>
+      <p class="service-desc">Diagnostic et remise en état rapide en cas de panne, disjoncteur déclenché, court-circuit ou défaut d'installation.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">Maintenance</div>
+      <p class="service-desc">Contrôle périodique et entretien de vos installations électriques pour prévenir les pannes et garantir la sécurité.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-name">Mise aux normes</div>
+      <p class="service-desc">Mise en conformité de vos installations selon la norme NF C 15-100 pour la vente, la location ou la sécurité.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-name">Éclairage</div>
+      <p class="service-desc">Conception et installation de systèmes d'éclairage intérieur et extérieur, LED, spots, éclairage de sécurité.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-name">Tertiaire &amp; chantiers</div>
+      <p class="service-desc">Intervention sur bureaux, commerces et locaux professionnels, en neuf comme en rénovation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-inner">
+    <div class="eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Notre méthode</div></div>
+    <h2 class="section-title">Du devis à la réception</h2>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-num-label">Étape 01</div>
+        <div class="step-title">Prise de contact</div>
+        <p class="step-desc">Décrivez votre besoin par formulaire ou téléphone. Réponse sous 24 à 48h.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num-label">Étape 02</div>
+        <div class="step-title">Visite &amp; devis</div>
+        <p class="step-desc">Déplacement gratuit pour évaluer le chantier et établir un devis précis, sans surprise.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num-label">Étape 03</div>
+        <div class="step-title">Intervention</div>
+        <p class="step-desc">Réalisation des travaux dans les délais convenus, dans le respect des normes et de votre environnement.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num-label">Étape 04</div>
+        <div class="step-title">Réception</div>
+        <p class="step-desc">Vérification finale avec vous, remise des documents et suivi si nécessaire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Contact</div></div>
+  <h2 class="section-title">Parlons de votre projet</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">Un doute sur votre installation, une panne, un chantier à prévoir ? Contactez-nous, nous vous répondons rapidement et sans engagement.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-dot"></div>
+        <div>
+          <div class="contact-detail-label">Zone d'intervention</div>
+          <div class="contact-detail-val">Saône-et-Loire &amp; environs</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-dot"></div>
+        <div>
+          <div class="contact-detail-label">Délai de réponse</div>
+          <div class="contact-detail-val">24 à 48h ouvrées</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-dot"></div>
+        <div>
+          <div class="contact-detail-label">Devis</div>
+          <div class="contact-detail-val">Gratuit et sans engagement</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-dot"></div>
+        <div>
+          <div class="contact-detail-label">Clientèle</div>
+          <div class="contact-detail-val">Particuliers &amp; professionnels</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-dot"></div>
+        <div>
+          <div class="contact-detail-label">Téléphone</div>
+          <div class="contact-detail-val"><a href="tel:0659886611" style="color:var(--blue);text-decoration:none;">06 59 88 66 11</a></div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-dot"></div>
+        <div>
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-val"><a href="mailto:gwg712@gmail.com" style="color:var(--blue);text-decoration:none;">gwg712@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <form id="gwgForm" action="https://formspree.io/f/mwvzrdlo" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" placeholder="Jean" required>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Dupont" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="jean@exemple.fr" required>
+          </div>
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input type="tel" placeholder="06 12 34 56 78">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Type de demande</label>
+          <select>
+            <option value="">Sélectionner...</option>
+            <option>Travaux électriques</option>
+            <option>Dépannage</option>
+            <option>Maintenance</option>
+            <option>Mise aux normes</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Votre message</label>
+          <textarea placeholder="Décrivez votre besoin ou votre projet..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Envoyer la demande</button>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <div class="form-success-icon">✓</div>
+        <div class="form-success-title">Message envoyé</div>
+        <div class="form-success-sub">Nous vous répondons sous 24 à 48h ouvrées.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">G.<span>W</span>.G</div>
+  <div class="footer-right">
+    <div class="footer-tagline">Électricité · Dépannage · Maintenance</div>
+    <div class="footer-copy">© 2025 GWG</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('gwgForm').addEventListener('submit', function(e) {
+  this.style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+});
+</script>
+</body>
+</html>
