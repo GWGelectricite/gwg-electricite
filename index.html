@@ -280,7 +280,7 @@ section { padding: 6rem 4rem; }
 .process-step:hover { background: var(--dark2); }
 .step-num-label {
   font-size: 17px; letter-spacing: 0.2em;
-  text-transform: uppercase; color: #f0ede8;
+  text-transform: uppercase; color: var(--blue-light);
   margin-bottom: 0.75rem; font-weight: 500;
 }
 .step-title { font-family: var(--font-display); font-size: 1.3rem; color: #fff; font-weight: 400; margin-bottom: 0.75rem; }
@@ -631,8 +631,7 @@ footer {
 
 <script>
 document.getElementById('gwgForm').addEventListener('submit', function(e) {
-  this.style.display = 'none';
-  document.getElementById('formSuccess').style.display = 'block';
+  // Formspree gère l'envoi et la redirection via _next
 });
 </script>
 </body>
